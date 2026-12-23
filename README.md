@@ -30,6 +30,7 @@ The credentials in `.env.example` are throwaway values for a local bench.
 | `scripts/up.sh <store>` | Starts one store from `compose/<store>.yml` and waits for S3 |
 | `scripts/compat.sh <store>` | 19 S3 operations through the AWS CLI, PASS or FAIL per line |
 | `scripts/bench.sh [store ...]` | `warp` PUT and GET with 4 KiB and 32 MiB objects, 30 s each |
+| `scripts/bench-mid.sh [store ...]` | `warp` PUT and GET with 1 MiB objects, 8 clients, 30 s each |
 | `scripts/mem.sh [store ...]` | Memory idle and under write load, disk use of a fixed 264 MiB data set |
 | `scripts/crash.sh [store ...]` | Writes, `SIGKILL`, restart, verifies every acknowledged object |
 | `scripts/migrate.sh [store ...]` | `rclone sync` of one bucket from a running MinIO fork, then `rclone check` |
