@@ -1,0 +1,15 @@
+services:
+  s3:
+    image: versity/versitygw:v1.12.0
+    command: --port :9000 --webui :9001 --webui-gateways http://localhost:9000 --iam-dir /iam posix --versioning-dir /versions /data
+    environment:
+      ROOT_ACCESS_KEY: ${S3_ACCESS_KEY}
+      ROOT_SECRET_KEY: ${S3_SECRET_KEY}
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [data:/data, versions:/versions, iam:/iam]
+    container_name: s3
+    cpus: 4
+    mem_limit: 3g
+    networks: [s3bench]
+volumes: {data: {}, versions: {}, iam: {}}
+networks: {s3bench: {name: s3bench}}

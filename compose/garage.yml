@@ -1,0 +1,16 @@
+services:
+  s3:
+    image: dxflrs/garage:v2.6.0
+    environment:
+      GARAGE_RPC_SECRET: ${GARAGE_RPC_SECRET}
+    ports: ["9000:3900", "9001:3903"]
+    volumes:
+      - ../stores/garage/garage.toml:/etc/garage.toml:ro
+      - meta:/var/lib/garage/meta
+      - data:/var/lib/garage/data
+    container_name: s3
+    cpus: 4
+    mem_limit: 3g
+    networks: [s3bench]
+volumes: {data: {}, meta: {}}
+networks: {s3bench: {name: s3bench}}

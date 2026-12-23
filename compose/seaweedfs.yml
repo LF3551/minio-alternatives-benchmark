@@ -1,0 +1,15 @@
+services:
+  s3:
+    image: chrislusf/seaweedfs:4.59
+    command: mini -dir=/data -s3.port=9000 -master.telemetry=false
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY}
+    ports: ["9000:9000", "9001:23646"]
+    volumes: [data:/data]
+    container_name: s3
+    cpus: 4
+    mem_limit: 3g
+    networks: [s3bench]
+volumes: {data: {}}
+networks: {s3bench: {name: s3bench}}

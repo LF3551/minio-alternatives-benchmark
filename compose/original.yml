@@ -1,0 +1,16 @@
+# The compose file thousands of projects still carry. It no longer starts:
+# the image is gone from Docker Hub.
+services:
+  minio:
+    image: minio/minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - data:/data
+volumes:
+  data:
